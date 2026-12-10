@@ -38,6 +38,7 @@
             --workout-lower: #2dd4bf;
             --workout-abs: #f472b6;
             --workout-arms: #84cc16;
+            --workout-fullbody: #818cf8;
             --workout-cardio: #fb7185;
             --workout-rest: #4b5563;
 
@@ -475,6 +476,7 @@
         .type-lower { background-color: color-mix(in srgb, var(--workout-lower) 15%, transparent); color: var(--workout-lower); border: 1px solid var(--workout-lower); }
         .type-abs { background-color: color-mix(in srgb, var(--workout-abs) 15%, transparent); color: var(--workout-abs); border: 1px solid var(--workout-abs); }
         .type-arms, .type-armsdelts, .type-arms-delts { background-color: color-mix(in srgb, var(--workout-arms) 15%, transparent); color: var(--workout-arms); border: 1px solid var(--workout-arms); }
+        .type-fullbody, .type-full-body { background-color: color-mix(in srgb, var(--workout-fullbody) 15%, transparent); color: var(--workout-fullbody); border: 1px solid var(--workout-fullbody); }
         .type-cardio { background-color: color-mix(in srgb, var(--workout-cardio) 15%, transparent); color: var(--workout-cardio); border: 1px solid var(--workout-cardio); }
         .type-rest { background-color: color-mix(in srgb, var(--workout-rest) 15%, transparent); color: var(--workout-rest); border: 1px solid var(--workout-rest); }
         
@@ -517,6 +519,7 @@
         .bg-lower { background-color: var(--workout-lower); }
         .bg-abs { background-color: var(--workout-abs); }
         .bg-arms, .bg-armsdelts, .bg-arms-delts { background-color: var(--workout-arms); }
+        .bg-fullbody, .bg-full-body { background-color: var(--workout-fullbody); }
         .bg-cardio { background-color: var(--workout-cardio); }
         .bg-rest { background-color: var(--workout-rest); }
 
@@ -1915,6 +1918,7 @@
                             <option value="Legs">Legs</option>
                             <option value="Upper">Upper</option>
                             <option value="Lower">Lower</option>
+                            <option value="Full Body">Full Body</option>
                             <option value="Arms & Delts">Arms & Delts</option>
                             <option value="Abs">Abs</option>
                             <option value="Cardio">Cardio</option>
@@ -2031,6 +2035,7 @@
                                         <option value="Legs">Legs</option>
                                         <option value="Upper">Upper</option>
                                         <option value="Lower">Lower</option>
+                                        <option value="Full Body">Full Body</option>
                                         <option value="Arms & Delts">Arms & Delts</option>
                                         <option value="Abs">Abs</option>
                                         <option value="Cardio">Cardio</option>
@@ -2426,6 +2431,7 @@
                         <option value="Legs">Legs</option>
                         <option value="Upper">Upper</option>
                         <option value="Lower">Lower</option>
+                        <option value="Full Body">Full Body</option>
                         <option value="Arms & Delts">Arms & Delts</option>
                         <option value="Abs">Abs</option>
                     </select>
@@ -2864,6 +2870,7 @@
                         <button class="type-legs" style="padding: 0.35rem 0.7rem; font-size: 0.8rem; border-radius:var(--radius-tight); cursor:pointer; font-weight:600;" onclick="poAutofill('Legs')">Legs</button>
                         <button class="type-upper" style="padding: 0.35rem 0.7rem; font-size: 0.8rem; border-radius:var(--radius-tight); cursor:pointer; font-weight:600;" onclick="poAutofill('Upper')">Upper</button>
                         <button class="type-lower" style="padding: 0.35rem 0.7rem; font-size: 0.8rem; border-radius:var(--radius-tight); cursor:pointer; font-weight:600;" onclick="poAutofill('Lower')">Lower</button>
+                        <button class="type-fullbody" style="padding: 0.35rem 0.7rem; font-size: 0.8rem; border-radius:var(--radius-tight); cursor:pointer; font-weight:600;" onclick="poAutofill('Full Body')">Full Body</button>
                         <button class="type-armsdelts" style="padding: 0.35rem 0.7rem; font-size: 0.8rem; border-radius:var(--radius-tight); cursor:pointer; font-weight:600;" onclick="poAutofill('Arms & Delts')">Arms & Delts</button>
                     </div>
                 </div>
@@ -3769,9 +3776,9 @@
         ];
         const SPLIT_COLOR_DEFAULTS = {
             push: '#f97316', pull: '#60a5fa', legs: '#a78bfa', upper: '#fbbf24',
-            lower: '#2dd4bf', abs: '#f472b6', arms: '#84cc16', cardio: '#fb7185', rest: '#4b5563'
+            lower: '#2dd4bf', fullbody: '#818cf8', abs: '#f472b6', arms: '#84cc16', cardio: '#fb7185', rest: '#4b5563'
         };
-        const SPLIT_COLOR_LABELS = { push: 'Push', pull: 'Pull', legs: 'Legs', upper: 'Upper', lower: 'Lower', abs: 'Abs', arms: 'Arms & Delts', cardio: 'Cardio', rest: 'Rest' };
+        const SPLIT_COLOR_LABELS = { push: 'Push', pull: 'Pull', legs: 'Legs', upper: 'Upper', lower: 'Lower', fullbody: 'Full Body', abs: 'Abs', arms: 'Arms & Delts', cardio: 'Cardio', rest: 'Rest' };
         const RADIUS_PRESETS = {
             sharp:   { name: 'Sharp',   tight: '2px', base: '3px' },
             default: { name: 'Default', tight: '4px', base: '6px' },
@@ -4767,7 +4774,7 @@
         // 4. Split Filter Preset
         function renderPresetSplitFilter(selectedSplit = 'Push') {
             const body = document.getElementById('search-modal-body');
-            const splits = ['Push', 'Pull', 'Legs', 'Upper', 'Lower', 'Arms & Delts', 'Abs', 'Cardio', 'Rest'];
+            const splits = ['Push', 'Pull', 'Legs', 'Upper', 'Lower', 'Full Body', 'Arms & Delts', 'Abs', 'Cardio', 'Rest'];
             const activeSplit = selectedSplit || 'Push';
 
             const logs = appState.workoutLogs || {};
@@ -4887,7 +4894,7 @@
             }
             const logs = appState.workoutLogs || {};
             const gyms = getKnownGyms();
-            const splits = ['Push', 'Pull', 'Legs', 'Upper', 'Lower', 'Arms & Delts', 'Abs', 'Cardio'];
+            const splits = ['Push', 'Pull', 'Legs', 'Upper', 'Lower', 'Full Body', 'Arms & Delts', 'Abs', 'Cardio'];
             const gymL = gymSearch.gym.toLowerCase();
             const splitL = gymSearch.split.toLowerCase();
             const exL = gymSearch.exercise.toLowerCase();
@@ -6097,6 +6104,7 @@
             { name: 'Legs', colorClass: 'type-legs', display: 'Legs' },
             { name: 'Upper', colorClass: 'type-upper', display: 'Upper' },
             { name: 'Lower', colorClass: 'type-lower', display: 'Lower' },
+            { name: 'Full Body', colorClass: 'type-fullbody', display: 'Full Body' },
             { name: 'Arms & Delts', colorClass: 'type-armsdelts', display: 'A & D' },
             { name: 'Abs', colorClass: 'type-abs', display: 'Abs' },
             { name: 'Cardio', colorClass: 'type-cardio', display: 'Cardio' },
@@ -7148,7 +7156,9 @@
                 ? ['lower', 'legs'] 
                 : (typeLower.includes('arm') || typeLower.includes('delt')) 
                     ? ['arms & delts', 'arms and delts', 'arms', 'armsdelts', 'arms & shoulders', 'arms & shoulder'] 
-                    : [typeLower];
+                    : (typeLower === 'full body' || typeLower === 'fullbody' || typeLower === 'full-body')
+                        ? ['full body', 'fullbody', 'full-body']
+                        : [typeLower];
 
             for (let d of dates) {
                 const session = appState.workoutLogs[d];
@@ -7431,7 +7441,7 @@
             document.getElementById('modal-day-title').innerText = formattedDate;
             
             if(!log) {
-                const types = ['Push', 'Pull', 'Legs', 'Upper', 'Lower', 'Arms & Delts', 'Abs', 'Cardio', 'Rest'];
+                const types = ['Push', 'Pull', 'Legs', 'Upper', 'Lower', 'Full Body', 'Arms & Delts', 'Abs', 'Cardio', 'Rest'];
                 let html = `<p style="margin-bottom:1rem;">What did you do today?</p><div class="flex" style="flex-wrap:wrap; gap:0.5rem;">`;
                 types.forEach(t => {
                     const safeType = t.replace(/'/g, "\\'");
@@ -7868,7 +7878,7 @@
             let detectedType = null;
             let detectedGym = null;
 
-            const workoutTypes = ['Push', 'Pull', 'Legs', 'Upper', 'Lower', 'Arms & Delts', 'Arms', 'Abs', 'Cardio', 'Rest'];
+            const workoutTypes = ['Push', 'Pull', 'Legs', 'Upper', 'Lower', 'Full Body', 'Arms & Delts', 'Arms', 'Abs', 'Cardio', 'Rest'];
             const timesOfDay = ['Early Morning', 'Morning', 'Afternoon', 'Evening'];
             const availableGyms = (window.appState && window.appState.gyms) ? window.appState.gyms : [];
 
@@ -8736,6 +8746,7 @@
                             <option value="Legs">Legs</option>
                             <option value="Upper">Upper</option>
                             <option value="Lower">Lower</option>
+                            <option value="Full Body">Full Body</option>
                             <option value="Arms & Delts">Arms & Delts</option>
                             <option value="Abs">Abs</option>
                         </select>
@@ -8917,10 +8928,10 @@
             const exIndex = appState.exercises.findIndex(e => e.name === name);
             if (exIndex < 0) return;
             const currentCat = appState.exercises[exIndex].category;
-            const newCat = await showAppPrompt(`Enter new category for "${name}" (e.g. Push, Pull, Legs, Upper, Lower, Abs, Arms, Rest):`, currentCat, 'Change Category');
+            const newCat = await showAppPrompt(`Enter new category for "${name}" (e.g. Push, Pull, Legs, Upper, Lower, Full Body, Abs, Arms, Rest):`, currentCat, 'Change Category');
             if (!newCat || newCat.trim() === '' || newCat.trim().toLowerCase() === currentCat.toLowerCase()) return;
             
-            const formattedCat = newCat.trim().charAt(0).toUpperCase() + newCat.trim().slice(1).toLowerCase();
+            const formattedCat = newCat.trim().replace(/\b\w+/g, w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase());
             appState.exercises[exIndex].category = formattedCat;
             saveState();
             renderProgressView();
@@ -9501,7 +9512,7 @@
                         });
                     }
                 });
-                const catOrder = { 'push': 1, 'pull': 2, 'legs': 3, 'upper': 4, 'lower': 5, 'arms & delts': 6, 'arms': 6, 'armsdelts': 6, 'abs': 7 };
+                const catOrder = { 'push': 1, 'pull': 2, 'legs': 3, 'upper': 4, 'lower': 5, 'full body': 6, 'fullbody': 6, 'arms & delts': 7, 'arms': 7, 'armsdelts': 7, 'abs': 8 };
                 appState.exercises.sort((a, b) => {
                     const orderA = catOrder[a.category.toLowerCase()] || 99;
                     const orderB = catOrder[b.category.toLowerCase()] || 99;
